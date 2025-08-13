@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo de Geradores | TecGeradores</title>
+  <meta name="description" content="Catálogo simples e responsivo de geradores, com busca, filtros e vitrine de imagens." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121821;
+      --muted: #9fb0c3;
+      --text: #e6edf6;
+      --brand: #2bb673; /* verde energia vibe */
+      --brand-2: #18a0fb; /* azul tech */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 100% -10%, rgba(24,160,251,0.08), transparent 60%),
+                  radial-gradient(1000px 500px at -10% 100%, rgba(43,182,115,0.08), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 20px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .2px; }
+    .logo-badge { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display:flex; align-items:center; justify-content:center; font-weight:800; }
+    .cta {
+      display: inline-flex; align-items:center; gap:10px; padding: 10px 14px; border-radius: 12px; background: linear-gradient(135deg, var(--brand), #1e9a60);
+      color: #fff; font-weight: 600; border: 0; cursor: pointer; box-shadow: 0 8px 24px rgba(43,182,115,.25);
+    }
+    .cta.secondary { background: #1b2533; box-shadow: inset 0 0 0 1px #2a3749; }
+    .hero {
+      background: linear-gradient(180deg, rgba(20,28,38,0.7), rgba(20,28,38,0.6));
+      border: 1px solid #273445; border-radius: 20px; padding: 28px; display: grid; gap: 16px;
+    }
+    .hero h1 { margin: 0; font-size: clamp(24px, 3.5vw, 38px); line-height: 1.15; }
+    .hero p { margin: 0; color: var(--muted); max-width: 70ch; }
+
+    .filters { display: grid; grid-template-columns: 1fr 180px 180px; gap: 12px; margin-top: 16px; }
+    .input, select {
+      width: 100%; background: #121823; border: 1px solid #2a3749; color: var(--text); padding: 12px 14px; border-radius: 12px;
+      outline: none; box-shadow: 0 0 0 0 rgba(24,160,251,0);
+    }
+    .input:focus, select:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(24,160,251,.18); }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 20px; }
+    .card {
+      grid-column: span 12;
+      background: var(--card); border: 1px solid #273445; border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: 180px 1fr; transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+    .thumb { position: relative; height: 100%; background: #0d1219; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display:block; }
+    .chip { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); border: 1px solid #2a3749; color: #e8f6ef; padding: 4px 8px; border-radius: 999px; font-size: 12px; }
+    .content { padding: 14px; display: grid; gap: 10px; }
+    .title { font-weight: 700; font-size: 16px; }
+    .specs { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .actions { display: flex; gap: 8px; margin-top: 6px; }
+    .btn { flex: 1; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding: 10px 12px; border-radius: 10px; border: 1px solid #2a3749; background:#17202b; color:#fff; cursor:pointer; }
+    .btn.primary { background: linear-gradient(135deg, var(--brand-2), #0c7bdc); border: none; }
+
+    /* responsive */
+    @media (min-width: 520px) { .card { grid-column: span 6; } }
+    @media (min-width: 860px) { .card { grid-column: span 4; } }
+
+    /* Modal */
+    dialog { width: min(920px, 96vw); border: 1px solid #2a3749; border-radius: 16px; background: #0f151e; color: var(--text); }
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    .modal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+    .modal img { width: 100%; height: 360px; object-fit: cover; border-radius: 12px; }
+    .modal h3 { margin: 0; font-size: 22px; }
+    .modal .muted { color: var(--muted); }
+    .close { position: absolute; top: 12px; right: 12px; background:#17202b; border:1px solid #2a3749; color:#fff; border-radius:10px; padding:8px 10px; cursor:pointer; }
+    @media (max-width: 680px) { .modal { grid-template-columns: 1fr; } .modal img { height: 220px; } }
+
+    footer { color: #8aa0b8; opacity: .9; text-align:center; padding: 40px 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">TG</div>
+        <div>
+          <div style="font-size:14px; color:var(--muted); font-weight:600; letter-spacing:.4px;">TecGeradores</div>
+          <div style="font-size:12px; color:#89a0b7;">Energia que não te deixa na mão ⚡</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a class="cta secondary" href="#catalogo">Catálogo</a>
+        <a class="cta" id="whatsTop" href="#">WhatsApp</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Catálogo de Geradores</h1>
+      <p>Uma vitrine rápida e responsiva para expor seus equipamentos, com busca e filtros. Substitua as imagens e textos e publique em minutos.</p>
+      <div class="filters">
+        <input id="q" class="input" placeholder="Buscar por modelo, potência, marca, combustível…" />
+        <select id="tipo">
+          <option value="">Tipo (todos)</option>
+          <option value="diesel">Diesel</option>
+          <option value="gasolina">Gasolina</option>
+          <option value="gás">Gás</option>
+          <option value="inversor">Inversor</option>
+        </select>
+        <select id="potencia">
+          <option value="">Potência (kVA)</option>
+          <option value="0-10">0–10 kVA</option>
+          <option value="10-30">10–30 kVA</option>
+          <option value="30-100">30–100 kVA</option>
+          <option value=">100">Acima de 100 kVA</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="catalogo" class="grid" aria-live="polite"></main>
+
+    <footer>
+      © <span id="year"></span> TecGeradores — Catálogo simples. Hospede no GitHub Pages, Netlify ou Vercel.
+    </footer>
+  </div>
+
+  <dialog id="dlg">
+    <button class="close" onclick="dlg.close()">Fechar ✕</button>
+    <div class="modal">
+      <img id="dlgImg" alt="Gerador" />
+      <div>
+        <h3 id="dlgTitle">—</h3>
+        <div class="muted" id="dlgTags" style="margin: 6px 0 12px;"></div>
+        <p id="dlgDesc" class="muted">—</p>
+        <div style="display:grid; gap:6px; margin-top:12px;">
+          <div id="dlgSpecs"></div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <a class="cta" id="dlgWhats" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a class="cta secondary" id="dlgShare" href="#">Compartilhar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // 1) CONFIG: edite estes dados — troque imagens, textos e WhatsApp.
+    const WHATSAPP_PHONE = '+55XXXXXXXXXXX'; // ex.: +5542999999999
+    const CATALOG = [
+      {
+        id: 'tg-8kva',
+        titulo: 'Gerador 8 kVA — Linha Compact',
+        imagem: 'https://images.unsplash.com/photo-1581094651181-3592d70c36ca?q=80&w=1200&auto=format&fit=crop',
+        tipo: 'gasolina', kva: 8, marca: 'TecGeradores',
+        tags: ['Portátil', 'Baixo ruído', 'Monofásico'],
+        descricao: 'Ideal para obras leves e backup residencial. Partida elétrica, AVR e proteção contra sobrecarga.',
+        specs: {
+          Combustível: 'Gasolina',
+          Tensão: '127/220 V',
+          Tanque: '18 L',
+          Autonomia: '8 h a 50% carga',
+          Ruído: '66 dB a 7 m'
+        }
+      },
+      {
+        id: 'tg-30kva',
+        titulo: 'Gerador 30 kVA — Série Pro Diesel',
+        imagem: 'https://images.unsplash.com/photo-1612198182949-6cd5975ef0ca?q=80&w=1200&auto=format&fit=crop',
+        tipo: 'diesel', kva: 30, marca: 'TecGeradores',
+        tags: ['Carenado', 'ATS', 'Trifásico'],
+        descricao: 'Para comércios e pequenas indústrias. Baixo consumo, carenagem silenciada e opção de quadro ATS.',
+        specs: {
+          Combustível: 'Diesel',
+          Tensão: '220/380 V',
+          Tanque: '85 L',
+          Autonomia: '12 h a 75% carga',
+          Ruído: '62 dB a 7 m'
+        }
+      },
+      {
+        id: 'tg-150kva',
+        titulo: 'Gerador 150 kVA — Prime Duty',
+        imagem: 'https://images.unsplash.com/photo-1581094275870-8ea6a4a8d0f9?q=80&w=1200&auto=format&fit=crop',
+        tipo: 'diesel', kva: 150, marca: 'TecGeradores',
+        tags: ['Prime', 'Telemetria', 'Baixa manutenção'],
+        descricao: 'Para operação contínua em fazendas, canteiros e data centers regionais. Telemetria 4G e manutenção estendida.',
+        specs: {
+          Combustível: 'Diesel',
+          Tensão: '220/380/440 V',
+          Tanque: '380 L',
+          Autonomia: '24 h a 75% carga',
+          Ruído: '64 dB a 7 m'
+        }
+      },
+      {
+        id: 'tg-inv-2kva',
+        titulo: 'Gerador Inversor 2,2 kVA — Ultra Silent',
+        imagem: 'https://images.unsplash.com/photo-1612690603492-9b64e4a899b4?q=80&w=1200&auto=format&fit=crop',
+        tipo: 'inversor', kva: 2.2, marca: 'TecGeradores',
+        tags: ['Camping', 'Eletrônicos', 'Levíssimo'],
+        descricao: 'Super silencioso para motorhomes e eventos. Senoidal pura para equipamentos sensíveis.',
+        specs: {
+          Combustível: 'Gasolina',
+          Tensão: '127/220 V',
+          Tanque: '4.5 L',
+          Autonomia: '6 h a 50% carga',
+          Ruído: '54 dB a 7 m'
+        }
+      }
+    ];
+
+    // 2) Renderização dos cards
+    const grid = document.getElementById('catalogo');
+    const q = document.getElementById('q');
+    const tipo = document.getElementById('tipo');
+    const potencia = document.getElementById('potencia');
+    const dlg = document.getElementById('dlg');
+
+    function matchPotencia(kva, faixa) {
+      if (!faixa) return true;
+      if (faixa === '0-10') return kva <= 10;
+      if (faixa === '10-30') return kva > 10 && kva <= 30;
+      if (faixa === '30-100') return kva > 30 && kva <= 100;
+      if (faixa === '>100') return kva > 100;
+      return true;
+    }
+
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const t = tipo.value;
+      const p = potencia.value;
+      const items = CATALOG.filter(item => {
+        const text = `${item.titulo} ${item.tipo} ${item.kva} ${item.marca} ${item.tags.join(' ')}`.toLowerCase();
+        const okTerm = !term || text.includes(term);
+        const okTipo = !t || item.tipo === t;
+        const okPot = matchPotencia(item.kva, p);
+        return okTerm && okTipo && okPot;
+      });
+
+      grid.innerHTML = items.map(it => `
+        <article class="card" data-id="${it.id}">
+          <div class="thumb">
+            <img loading="lazy" src="${it.imagem}" alt="${it.titulo}">
+            <div class="chip">${it.kva} kVA • ${it.tipo}</div>
+          </div>
+          <div class="content">
+            <div class="title">${it.titulo}</div>
+            <div class="specs">${it.descricao}</div>
+            <div class="actions">
+              <button class="btn" onclick="openDetails('${it.id}')">Detalhes</button>
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(WHATSAPP_PHONE)}?text=${encodeURIComponent('Olá! Tenho interesse no ' + it.titulo + ' (' + it.kva + ' kVA).')}" >WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    q.addEventListener('input', render);
+    tipo.addEventListener('change', render);
+    potencia.addEventListener('change', render);
+
+    // 3) Modal de detalhes
+    function openDetails(id) {
+      const it = CATALOG.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('dlgImg').src = it.imagem;
+      document.getElementById('dlgImg').alt = it.titulo;
+      document.getElementById('dlgTitle').textContent = `${it.titulo} — ${it.kva} kVA`;
+      document.getElementById('dlgDesc').textContent = it.descricao;
+      document.getElementById('dlgTags').innerHTML = (it.tags || []).map(t => `<span class="chip" style="position:static; margin-right:6px;">${t}</span>`).join('');
+      const specsHTML = Object.entries(it.specs || {}).map(([k,v]) => `<div class="muted"><strong style="color:#cfe0f1;">${k}:</strong> ${v}</div>`).join('');
+      document.getElementById('dlgSpecs').innerHTML = specsHTML;
+      const whats = `https://wa.me/${encodeURIComponent(WHATSAPP_PHONE)}?text=${encodeURIComponent('Olá! Tenho interesse no ' + it.titulo + ' (' + it.kva + ' kVA).')} `;
+      document.getElementById('dlgWhats').href = whats;
+      const share = document.getElementById('dlgShare');
+      share.onclick = async (e) => {
+        e.preventDefault();
+        const url = location.href.split('#')[0] + '#' + it.id;
+        try {
+          await navigator.clipboard.writeText(url);
+          share.textContent = 'Link copiado';
+          setTimeout(()=> share.textContent = 'Compartilhar', 1800);
+        } catch (err) {
+          window.alert('Copie este link: ' + url);
+        }
+      };
+      dlg.showModal();
+    }
+    window.openDetails = openDetails;
+
+    // Link direto via hash
+    if (location.hash) {
+      setTimeout(()=> { const id = location.hash.slice(1); if (id) openDetails(id); }, 200);
+    }
+
+    // WhatsApp topo
+    const whatsTop = document.getElementById('whatsTop');
+    whatsTop.href = `https://wa.me/${encodeURIComponent(WHATSAPP_PHONE)}?text=${encodeURIComponent('Olá! Vim pelo site do catálogo de geradores.')} `;
+
+    // Rodapé ano
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Primeiro render
+    render();
+  </script>
+</body>
+</html>
